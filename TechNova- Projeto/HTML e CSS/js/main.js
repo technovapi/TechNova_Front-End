@@ -493,31 +493,23 @@ function initChat() {
 // Controla o formulário de orçamento e os botões demonstrativos
 // das telas de cadastro e login.
 function initForms() {
-  const budget = $('#budget-form');
+    const budget = $('#budget-form');
 
-  if (budget) {
-    budget.addEventListener('submit', e => {
-      e.preventDefault();
+    if (budget) {
+        budget.addEventListener('submit', e => {
+            e.preventDefault();
 
-      localStorage.setItem('budgetSent', '1');
+            localStorage.setItem('budgetSent', '1');
 
-      toast(
-        'Solicitação registrada! Agora você pode seguir para pagamento.'
-      );
+            toast(
+                'Solicitação registrada! Agora você pode seguir para pagamento.'
+            );
 
-      setTimeout(() => {
-        location.href = 'pagamento.html';
-      }, 700);
-    });
-  }
-
-  const auth = $$('.fake-submit');
-
-  auth.forEach(f => {
-    f.addEventListener('click', () => {
-      toast('Demonstração: formulário validado com sucesso.');
-    });
-  });
+            setTimeout(() => {
+                location.href = 'pagamento.html';
+            }, 700);
+        });
+    }
 }
 
 
